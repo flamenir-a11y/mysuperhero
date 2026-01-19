@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוצרים גיבור על - הכנה לאוואטר</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #1a202c;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        
+        /* Custom scrollbar for textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e0; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0; 
+        }
+
+        .comic-shadow {
+            box-shadow: 5px 5px 0px 0px rgba(0,0,0,1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-6xl font-black text-yellow-400 uppercase tracking-wider drop-shadow-md mb-2">
+                <i class="fa-solid fa-mask"></i> הגיבור/ה שלי
+            </h1>
+            <p class="text-gray-300 text-lg">הכנה ליצירת אוואטר AI</p>
+        </header>
+
+        <!-- The Form -->
+        <div id="heroFormContainer" class="bg-white rounded-2xl p-6 md:p-8 comic-shadow border-4 border-black relative overflow-hidden fade-in">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-red-500 to-yellow-500"></div>
+            
+            <form id="heroForm" class="space-y-6">
+                
+                <!-- Question 1 -->
+                <div>
+                    <label for="power" class="block text-lg font-bold text-gray-800 mb-2">
+                        <i class="fa-solid fa-bolt text-yellow-500 ml-2"></i>1. מהו כוח העל של הדמות?
+                    </label>
+                    <textarea id="power" required rows="2" 
+                        class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-gray-700"
+                        placeholder="למשל: יכולת לעוף, קריאת מחשבות, שליטה בזמן..."></textarea>
+                </div>
+
+                <!-- Question 2 -->
+                <div>
+                    <label for="appearance" class="block text-lg font-bold text-gray-800 mb-2">
+                        <i class="fa-solid fa-shirt text-blue-500 ml-2"></i>2. מאפיינים ומראה חיצוני
+                    </label>
+                    <p class="text-sm text-gray-500 mb-2">נסו לפרט ככל האפשר (צבע שיער, לבוש, אביזרים, סגנון)</p>
+                    <textarea id="appearance" required rows="3" 
+                        class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-gray-700"
+                        placeholder="למשל: גלימה אדומה, חליפת שריון כסופה, משקפי רוח, שיער כחול זוהר..."></textarea>
+                </div>
+
+                <!-- Question 3 -->
+                <div>
+                    <label for="weakness" class="block text-lg font-bold text-gray-800 mb-2">
+                        <i class="fa-solid fa-shield-halved text-red-500 ml-2"></i>3. מהי המגבלה או החולשה?
+                    </label>
+                    <textarea id="weakness" required rows="2" 
+                        class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-gray-700"
+                        placeholder="למשל: מאבד כוח בחושך, אלרגיה לחתולים, הכוח עובד רק ל-10 דקות..."></textarea>
+                </div>
+
+                <!-- Question 4 -->
+                <div>
+                    <label for="usage" class="block text-lg font-bold text-gray-800 mb-2">
+                        <i class="fa-solid fa-heart text-pink-500 ml-2"></i>4. למה זה טוב? (שימוש יומיומי)
+                    </label>
+                    <textarea id="usage" required rows="2" 
+                        class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-gray-700"
+                        placeholder="למשל: עוזרת לילדים לחצות את הכביש, מצילה חתולים, פותרת בעיות מתמטיקה..."></textarea>
+                </div>
+
+                <!-- Question 5: Style Selection -->
+                <div>
+                    <label for="style" class="block text-lg font-bold text-gray-800 mb-2">
+                        <i class="fa-solid fa-palette text-purple-500 ml-2"></i>5. באיזה סגנון תרצו את התמונה?
+                    </label>
+                    <select id="style" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition text-gray-700 bg-white">
+                        <option value="comic">קומיקס קלאסי (Classic Comic Book)</option>
+                        <option value="3d">אנימציית תלת-מימד (3D Pixar Style)</option>
+                        <option value="realistic">צילום ריאליסטי (Cinematic Realistic Photo)</option>
+                        <option value="pixel">פיקסל ארט (Pixel Art)</option>
+                        <option value="anime">אנימה יפנית (Japanese Anime)</option>
+                    </select>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" 
+                        class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-black text-xl py-4 rounded-xl shadow-lg transform hover:-translate-y-1 transition duration-200 border-2 border-black">
+                        סיום ויצירת סיכום <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- The Summary (Hidden by default) -->
+        <div id="summaryContainer" class="hidden bg-gray-100 rounded-2xl p-6 md:p-8 comic-shadow border-4 border-black relative overflow-hidden fade-in">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-black text-gray-800 uppercase">פרופיל הגיבור נוצר!</h2>
+                <div class="w-16 h-1 bg-yellow-500 mx-auto mt-2"></div>
+            </div>
+
+            <!-- Generated Prompt Box -->
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-6">
+                <h3 class="font-bold text-blue-800 text-lg mb-2 flex items-center">
+                    <i class="fa-solid fa-robot ml-2"></i> הפרומפט המוכן שלך ל-AI:
+                </h3>
+                <p class="text-sm text-blue-600 mb-2">העתק את הטקסט למטה והדבק באפליקציית יצירת התמונות:</p>
+                <textarea id="generatedPrompt" readonly rows="5" class="w-full p-3 border border-blue-300 rounded bg-white text-gray-700 font-mono text-sm focus:outline-none"></textarea>
+            </div>
+
+            <div class="space-y-4 bg-white p-6 rounded-xl border border-gray-200 shadow-inner">
+                <h3 class="font-bold text-gray-800 border-b pb-2">סיכום התשובות המקוריות:</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div><span class="font-bold text-gray-500">כוח:</span> <span id="resPower"></span></div>
+                    <div><span class="font-bold text-gray-500">מראה:</span> <span id="resAppearance"></span></div>
+                    <div><span class="font-bold text-gray-500">חולשה:</span> <span id="resWeakness"></span></div>
+                    <div><span class="font-bold text-gray-500">שימוש:</span> <span id="resUsage"></span></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-col md:flex-row gap-4">
+                <button onclick="copyToClipboard()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy"></i> העתקת הפרומפט
+                </button>
+                <button onclick="resetForm()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-4 rounded-lg shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-pencil"></i> עריכה מחדש
+                </button>
+            </div>
+            
+            <!-- Toast Notification -->
+            <div id="toast" class="hidden fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-full shadow-xl z-50 transition-opacity duration-300 opacity-0">
+                <i class="fa-solid fa-check-circle ml-2"></i> הפרומפט הועתק בהצלחה!
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // DOM Elements
+        const form = document.getElementById('heroForm');
+        const formContainer = document.getElementById('heroFormContainer');
+        const summaryContainer = document.getElementById('summaryContainer');
+        const generatedPrompt = document.getElementById('generatedPrompt');
+        
+        // Output Elements for Summary
+        const resPower = document.getElementById('resPower');
+        const resAppearance = document.getElementById('resAppearance');
+        const resWeakness = document.getElementById('resWeakness');
+        const resUsage = document.getElementById('resUsage');
+        const toast = document.getElementById('toast');
+
+        // Style Mapping
+        const styles = {
+            'comic': 'Comic book art style, bold lines, vibrant colors, action pose, detailed background, Marvel/DC style',
+            '3d': '3D Pixar animation style, cute, soft lighting, 4k render, unreal engine 5, detailed character design',
+            'realistic': 'Cinematic realistic photo, 8k, highly detailed, dramatic lighting, shot on 35mm lens, photorealistic',
+            'pixel': 'Pixel art style, retro 8-bit game aesthetic, colorful, detailed sprites',
+            'anime': 'Japanese Anime style, Studio Ghibli inspired, vibrant colors, detailed scenery, high quality'
+        };
+
+        // Form Submit Handler
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get Values
+            const power = document.getElementById('power').value;
+            const appearance = document.getElementById('appearance').value;
+            const weakness = document.getElementById('weakness').value;
+            const usage = document.getElementById('usage').value;
+            const selectedStyleKey = document.getElementById('style').value;
+            const selectedStylePrompt = styles[selectedStyleKey];
+
+            // Populate Summary Text
+            resPower.textContent = power;
+            resAppearance.textContent = appearance;
+            resWeakness.textContent = weakness;
+            resUsage.textContent = usage;
+
+            // --- SMART PROMPT GENERATOR LOGIC ---
+            // This constructs a structured prompt optimized for AI
+            const smartPrompt = `A superhero character. 
+Appearance: ${appearance}. 
+Superpower: ${power}. 
+Action: Uses power for ${usage}. 
+Weakness hint: ${weakness}.
+Style: ${selectedStylePrompt}. 
+High quality, masterpiece, detailed.`;
+
+            generatedPrompt.value = smartPrompt;
+
+            // Switch Views
+            formContainer.classList.add('hidden');
+            summaryContainer.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Reset Handler
+        function resetForm() {
+            summaryContainer.classList.add('hidden');
+            formContainer.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Copy Handler
+        function copyToClipboard() {
+            const textToCopy = generatedPrompt.value;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showToast();
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopy();
+                });
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function fallbackCopy() {
+            generatedPrompt.select();
+            generatedPrompt.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            showToast();
+        }
+
+        function showToast() {
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
